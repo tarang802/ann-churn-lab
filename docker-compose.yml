@@ -1,0 +1,18 @@
+# Baselines only: PostgreSQL with pgvector, and a Python 3.12 container with hnswlib.
+#   docker compose run --rm lab pytest -m baseline
+#   docker compose run --rm lab python -m annlab.cli run workloads/baselines/*.yaml --out results
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_PASSWORD: postgres
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      retries: 30
+  lab:
+    build: {context: ., dockerfile: docker/Dockerfile}
+    volumes: [".:/lab"]
+    depends_on:
+      db: {condition: service_healthy}

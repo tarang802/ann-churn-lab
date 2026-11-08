@@ -153,7 +153,9 @@ class HNSW:
     # -- mutation --------------------------------------------------------
     def add(self, id: Hashable, vector, attrs: Mapping[str, Any] | None = None) -> None:
         """Insert ``vector`` under ``id``. An existing ``id`` is updated (delete + insert)."""
-        node = self.store.append(id, vector, attrs)
+        self._link(self.store.append(id, vector, attrs))
+
+    def _link(self, node: int) -> None:
         level = int(-math.log(1.0 - self._rng.random()) * self.mL)
         self.levels.append(level)
         self.links.append([[] for _ in range(level + 1)])
@@ -189,7 +191,7 @@ class HNSW:
         items = [(i, v.copy(), dict(a)) for i, v, a in self.store.live_items()]
         self._reset(self.store.dim, self.store.metric)
         for i, v, a in items:
-            self.add(i, v, a)
+            self._link(self.store.append(i, v, a, prepared=True))
 
     # -- search ----------------------------------------------------------
     def search(

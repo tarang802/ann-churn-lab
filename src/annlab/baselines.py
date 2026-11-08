@@ -47,10 +47,10 @@ class HnswlibIndex:
             self._index.resize_index(self._capacity)
         self._index.add_items(self.store.vectors[ordinal : ordinal + 1], np.array([ordinal]))
 
-    def add_batch(self, ids, vectors, attrs) -> None:
+    def add_batch(self, ids, vectors, attrs, prepared: bool = False) -> None:
         start = self.store.n
         for i, v, a in zip(ids, vectors, attrs):
-            self.store.append(i, v, a)
+            self.store.append(i, v, a, prepared=prepared)
         if self.store.n > self._capacity:
             self._capacity = max(self.store.n, 2 * self._capacity)
             self._index.resize_index(self._capacity)
@@ -69,7 +69,7 @@ class HnswlibIndex:
                       capacity=max(1024, len(items)), **self.params)
         if items:
             ids, vecs, attrs = zip(*items)
-            self.add_batch(ids, np.stack(vecs), attrs)
+            self.add_batch(ids, np.stack(vecs), attrs, prepared=True)
 
     def search(self, query, k: int, filter: Filter = None, ef_search: int | None = None, **_: Any):
         if self.store.n_live == 0:

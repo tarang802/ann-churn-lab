@@ -49,3 +49,17 @@ def test_rebuild_is_deterministic(data):
             idx.delete(i)
         idx.rebuild()
     assert [a.search(q, 10) for q in Q] == [b.search(q, 10) for q in Q]
+
+
+@pytest.mark.parametrize("kind", ["hnsw", "ivfpq"])
+def test_rebuild_keeps_cosine_vectors_bit_identical(kind, data):
+    # Re-normalising stored unit vectors on rebuild would flip low bits and the
+    # index would no longer hold the same data as the oracle.
+    X, Q = data
+    index, oracle = build(kind, X[:400], metric="cosine"), build("flat", X[:400], metric="cosine")
+    for i in range(0, 400, 4):
+        index.delete(i)
+        oracle.delete(i)
+    index.rebuild()
+    assert index.store.fingerprint() == oracle.store.fingerprint()
+    assert evaluate_recall(index, oracle, Q, 10)["invalid_results"] == 0

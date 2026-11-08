@@ -48,9 +48,13 @@ class VectorStore:
         deleted[: self.n] = self._deleted[: self.n]
         self._vectors, self._deleted = vectors, deleted
 
-    def append(self, id: Hashable, vector, attrs: Mapping[str, Any] | None) -> int:
-        """Store a vector and return its ordinal. Replaces any live version of ``id``."""
-        v = distances.prepare(vector, self.metric)
+    def append(self, id: Hashable, vector, attrs: Mapping[str, Any] | None, prepared: bool = False) -> int:
+        """Store a vector and return its ordinal. Replaces any live version of ``id``.
+
+        ``prepared=True`` stores the vector as given. Rebuilds use it so that
+        re-normalising an already unit-length vector cannot change its bits.
+        """
+        v = np.asarray(vector, dtype=np.float32).reshape(-1) if prepared else distances.prepare(vector, self.metric)
         if v.shape[0] != self.dim:
             raise ValueError(f"vector has dimension {v.shape[0]}, index expects {self.dim}")
         if id in self.ordinal_of:

@@ -211,7 +211,7 @@ class IVFPQ:
         self.__init__(self.store.dim, self.metric, self.nlist, self.pq.m, self.pq.nbits,
                       self.nprobe, self.rescore, self.seed, self.keep_vectors)
         for i, v, a in items:
-            self.store.append(i, v, a)
+            self.store.append(i, v, a, prepared=True)
         if centroids is not None:
             self.centroids, self.pq = centroids, pq
             self._cells = [[] for _ in range(len(centroids))]

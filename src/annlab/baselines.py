@@ -8,6 +8,7 @@ the exact oracle the same way as for the from-scratch indexes.
 from __future__ import annotations
 
 import os
+import struct
 from collections.abc import Hashable, Mapping
 from typing import Any
 
@@ -90,6 +91,50 @@ class HnswlibIndex:
 
     def stats(self) -> dict:
         return {"type": "hnswlib", **self.params, "n_live": self.store.n_live, "n_deleted": self.store.n_deleted}
+
+
+def read_hnswlib_graph(path) -> tuple[list[list[list[int]]], int, int]:
+    """Read the graph out of an index saved by ``hnswlib.Index.save_index``.
+
+    Returns ``(links, entry_point, max_level)`` with ``links[node][level]`` in
+    hnswlib's internal ids, which equal labels when items were added in order
+    with labels ``0..n-1``. Used to check this library's HNSW against hnswlib
+    edge by edge.
+    """
+    b = open(path, "rb").read()
+    pos = 0
+
+    def take(fmt):
+        nonlocal pos
+        (v,) = struct.unpack_from(fmt, b, pos)
+        pos += struct.calcsize(fmt)
+        return v
+
+    take("<Q")  # offsetLevel0
+    take("<Q")  # max_elements
+    n, size_per_element, label_offset = take("<Q"), take("<Q"), take("<Q")
+    take("<Q")  # offsetData
+    max_level, entry = take("<i"), take("<I")
+    max_m = take("<Q")
+    take("<Q"), take("<Q"), take("<d"), take("<Q")  # maxM0, M, mult, ef_construction
+    base = pos
+    links = []
+    for i in range(n):
+        p = base + i * size_per_element
+        if struct.unpack_from("<Q", b, p + label_offset)[0] != i:
+            raise ValueError("internal ids differ from labels; add items in order with labels 0..n-1")
+        count = struct.unpack_from("<I", b, p)[0] & 0xFFFF
+        links.append([list(struct.unpack_from(f"<{count}I", b, p + 4))])
+    pos = base + n * size_per_element
+    per_level = max_m * 4 + 4
+    for i in range(n):
+        size = take("<I")
+        for level in range(size // per_level):
+            p = pos + level * per_level
+            count = struct.unpack_from("<I", b, p)[0] & 0xFFFF
+            links[i].append(list(struct.unpack_from(f"<{count}I", b, p + 4)))
+        pos += size
+    return links, entry, max_level
 
 
 class PgvectorIndex:

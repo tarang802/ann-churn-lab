@@ -155,8 +155,12 @@ class HNSW:
         """Insert ``vector`` under ``id``. An existing ``id`` is updated (delete + insert)."""
         self._link(self.store.append(id, vector, attrs))
 
+    def _draw_level(self) -> int:
+        """Random level with P(level >= l) = M**-l, as in the paper."""
+        return int(-math.log(1.0 - self._rng.random()) * self.mL)
+
     def _link(self, node: int) -> None:
-        level = int(-math.log(1.0 - self._rng.random()) * self.mL)
+        level = self._draw_level()
         self.levels.append(level)
         self.links.append([[] for _ in range(level + 1)])
         if self.entry < 0:

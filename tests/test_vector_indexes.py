@@ -192,3 +192,18 @@ def test_recall_refuses_mismatched_data(data):
     index.delete(0)
     with pytest.raises(MismatchedDataError):
         evaluate_recall(index, oracle, Q, 10)
+
+
+def test_ground_truth_cache_is_keyed_by_attributes(tmp_path, data):
+    # Same ids and vectors, different attributes: a filtered query has a
+    # different answer, so cached truth must not be reused.
+    X, Q = data
+    a = build("flat", X[:300], attrs=lambda i: {"bucket": i % 100})
+    b = build("flat", X[:300], attrs=lambda i: {"bucket": (i + 1) % 100})
+    gt = GroundTruth(tmp_path)
+    f = {"bucket": 0}
+    first = gt.get(a, Q, 5, f)
+    second = gt.get(b, Q, 5, f)
+    assert gt.misses == 2
+    assert {i for i, _ in first[0]} <= {i for i in range(300) if i % 100 == 0}
+    assert {i for i, _ in second[0]} <= {i for i in range(300) if (i + 1) % 100 == 0}

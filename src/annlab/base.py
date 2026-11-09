@@ -97,11 +97,17 @@ class VectorStore:
             yield self.ids[ordinal], self._vectors[ordinal], self.attrs.get(int(ordinal))
 
     def fingerprint(self) -> str:
-        """Identity of the live data: a digest of sorted live ids and their vectors."""
+        """Identity of the live data: a digest of sorted live ids, vectors and attributes.
+
+        Attributes are part of the data: the same vectors with different
+        attributes give different answers to a filtered query.
+        """
         h = hashlib.sha256()
         for id in sorted(self.ordinal_of, key=repr):
+            ordinal = self.ordinal_of[id]
             h.update(repr(id).encode())
-            h.update(self._vectors[self.ordinal_of[id]].tobytes())
+            h.update(self._vectors[ordinal].tobytes())
+            h.update(repr(sorted(self.attrs.get(ordinal).items(), key=repr)).encode())
         return h.hexdigest()
 
     def exact(self, query: np.ndarray, k: int, filter: Filter = None) -> list[tuple[Hashable, float]]:

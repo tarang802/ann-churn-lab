@@ -1,0 +1,13 @@
+name: compare_filter
+experiment: filter_selectivity
+seed: 0
+dataset: {name: glove-25, n_base: 10000, n_queries: 200}
+k: 10
+ef_search: 64
+selectivity: [0.01, 0.05, 0.1, 0.25, 0.5]
+modes: [post, traversal, adaptive]
+indexes:
+  - {type: hnsw, M: 16, ef_construction: 100}
+  - {type: hnswlib, M: 16, ef_construction: 100}
+  - {type: pgvector, label: pgvector, M: 16, ef_construction: 100}
+  - {type: pgvector, label: pgvector-iterative, M: 16, ef_construction: 100, iterative_scan: relaxed_order}

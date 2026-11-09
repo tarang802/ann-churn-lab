@@ -1,0 +1,8 @@
+# Seconds-long run on synthetic data, for CI and a first try.
+name: smoke
+experiment: efsearch_sweep
+seed: 0
+dataset: {name: synthetic, n_base: 1000, n_queries: 50, dim: 16}
+index: {type: hnsw, M: 8, ef_construction: 64}
+k: 10
+ef_search: [8, 32, 128]

@@ -1,0 +1,9 @@
+name: hybrid
+experiment: hybrid
+seed: 0
+k1: 1.2
+b: 0.75
+embedding_dim: 128
+index: {type: hnsw, M: 16, ef_construction: 100, ef_search: 200}
+depth: 100
+rrf_k: 60

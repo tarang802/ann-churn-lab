@@ -1,0 +1,11 @@
+# Deletes only: the graph keeps every tombstone and shrinks in live size.
+name: churn_delete
+experiment: churn
+seed: 0
+dataset: {name: glove-25, n_base: 5000, n_queries: 200}
+index: {type: hnsw, M: 16, ef_construction: 100}
+k: 10
+mode: delete
+fractions: [0.0, 0.1, 0.25, 0.5, 0.75, 0.9]
+ef_search: [16, 64]
+rebuild: true

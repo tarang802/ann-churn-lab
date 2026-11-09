@@ -1,0 +1,13 @@
+# Churn and a 10% filter together, walking only matching nodes (traversal mode).
+name: churn_filtered
+experiment: churn
+seed: 0
+dataset: {name: glove-25, n_base: 5000, n_queries: 200}
+index: {type: hnsw, M: 16, ef_construction: 100}
+k: 10
+mode: replace
+fractions: [0.0, 0.25, 0.5, 1.0]
+ef_search: [64]
+selectivity: [0.1]
+filter_mode: traversal
+rebuild: true

@@ -1,0 +1,13 @@
+# Daily re-indexing: each deleted item is replaced by a new one from the same
+# distribution. Victims are drawn from whatever is live, so replacements can be
+# deleted again.
+name: churn_replace
+experiment: churn
+seed: 0
+dataset: {name: glove-25, n_base: 5000, n_queries: 200}
+index: {type: hnsw, M: 16, ef_construction: 100}
+k: 10
+mode: replace
+fractions: [0.0, 0.1, 0.25, 0.5, 1.0]
+ef_search: [16, 64]
+rebuild: true

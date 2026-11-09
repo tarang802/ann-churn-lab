@@ -1,0 +1,9 @@
+name: build_cost
+experiment: build_cost
+seed: 0
+dataset: {name: glove-25, n_base: 10000, n_queries: 200}
+k: 10
+indexes:
+  - {type: flat}
+  - {type: hnsw, M: 16, ef_construction: 100}
+  - {type: ivfpq, nlist: 100, m: 5, nprobe: 16, rescore: 4}

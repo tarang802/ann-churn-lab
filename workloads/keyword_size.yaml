@@ -1,0 +1,4 @@
+name: keyword_size
+experiment: keyword_size
+seed: 0
+flush_every: 1000

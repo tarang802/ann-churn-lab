@@ -1,0 +1,8 @@
+name: pq_code_size
+experiment: pq_code_size
+seed: 0
+dataset: {name: glove-25, n_base: 10000, n_queries: 200}
+index: {type: ivfpq, nlist: 100, nbits: 8, nprobe: 16}
+k: 10
+m: [2, 5, 8, 13, 25]
+rescore: [0, 4]

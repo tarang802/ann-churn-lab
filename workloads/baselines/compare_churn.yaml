@@ -1,0 +1,12 @@
+name: compare_churn
+experiment: churn
+seed: 0
+dataset: {name: glove-25, n_base: 5000, n_queries: 200}
+k: 10
+mode: replace
+fractions: [0.0, 0.25, 0.5, 1.0]
+ef_search: [16, 64]
+rebuild: true
+indexes:
+  - {type: hnsw, M: 16, ef_construction: 100}
+  - {type: hnswlib, M: 16, ef_construction: 100}

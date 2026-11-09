@@ -1,0 +1,8 @@
+name: ivfpq_nprobe
+experiment: nprobe_sweep
+seed: 0
+dataset: {name: glove-25, n_base: 10000, n_queries: 200}
+index: {type: ivfpq, nlist: 100, m: 5, nbits: 8}
+k: 10
+nprobe: [1, 2, 4, 8, 16, 32, 64]
+rescore: [0, 4]

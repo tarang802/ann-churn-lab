@@ -1,0 +1,7 @@
+name: hnsw_efsearch
+experiment: efsearch_sweep
+seed: 0
+dataset: {name: glove-25, n_base: 10000, n_queries: 200}
+index: {type: hnsw, M: 16, ef_construction: 100}
+k: 10
+ef_search: [10, 20, 40, 80, 160, 320]

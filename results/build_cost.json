@@ -1,0 +1,105 @@
+{
+ "name": "build_cost",
+ "experiment": "build_cost",
+ "seed": 0,
+ "dataset": {
+  "name": "glove-25-angular",
+  "metric": "cosine",
+  "dim": 25,
+  "n_base": 10000,
+  "n_queries": 200,
+  "n_pool": 10000,
+  "source": "http://ann-benchmarks.com/glove-25-angular.hdf5",
+  "full_train_size": 1183514,
+  "full_test_size": 10000,
+  "subsample_seed": 0
+ },
+ "workload": {
+  "name": "build_cost",
+  "experiment": "build_cost",
+  "seed": 0,
+  "dataset": {
+   "name": "glove-25",
+   "n_base": 10000,
+   "n_queries": 200
+  },
+  "k": 10,
+  "indexes": [
+   {
+    "type": "flat"
+   },
+   {
+    "type": "hnsw",
+    "M": 16,
+    "ef_construction": 100
+   },
+   {
+    "type": "ivfpq",
+    "nlist": 100,
+    "m": 5,
+    "nprobe": 16,
+    "rescore": 4
+   }
+  ]
+ },
+ "rows": [
+  {
+   "index": "flat",
+   "index_bytes": 1000000,
+   "bytes_per_vector": 100.0,
+   "recall": 1.0,
+   "recall_ci95": [
+    1.0,
+    1.0
+   ],
+   "latency_ms_p50": 0.5491000010806601,
+   "latency_ms_p95": 0.9263399977498918,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "build_time_s": 0.05104080000091926,
+   "train_time_s": 0.0
+  },
+  {
+   "index": "hnsw",
+   "index_bytes": 1840344,
+   "bytes_per_vector": 184.0344,
+   "recall": 0.992,
+   "recall_ci95": [
+    0.9875,
+    0.996
+   ],
+   "latency_ms_p50": 0.7421999998769024,
+   "latency_ms_p95": 1.0000450014558735,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 718.515,
+   "build_time_s": 79.47328180000113,
+   "train_time_s": 0.0
+  },
+  {
+   "index": "ivfpq",
+   "index_bytes": 165600,
+   "bytes_per_vector": 16.56,
+   "recall": 0.9130000000000001,
+   "recall_ci95": [
+    0.8960000000000001,
+    0.9285
+   ],
+   "latency_ms_p50": 0.8834499985823641,
+   "latency_ms_p95": 0.9825350000028265,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 1696.61,
+   "build_time_s": 4.889788299999054,
+   "train_time_s": 3.082916799998202
+  }
+ ],
+ "environment": {
+  "python": "3.13.7",
+  "numpy": "2.5.4",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64"
+ },
+ "created": "2026-11-09T01:39:19+00:00",
+ "wall_time_s": 85.44480699999986
+}

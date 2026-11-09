@@ -1,0 +1,571 @@
+{
+ "name": "compare_filter",
+ "experiment": "filter_selectivity",
+ "seed": 0,
+ "dataset": {
+  "name": "glove-25-angular",
+  "metric": "cosine",
+  "dim": 25,
+  "n_base": 10000,
+  "n_queries": 200,
+  "n_pool": 10000,
+  "source": "http://ann-benchmarks.com/glove-25-angular.hdf5",
+  "full_train_size": 1183514,
+  "full_test_size": 10000,
+  "subsample_seed": 0
+ },
+ "workload": {
+  "name": "compare_filter",
+  "experiment": "filter_selectivity",
+  "seed": 0,
+  "dataset": {
+   "name": "glove-25",
+   "n_base": 10000,
+   "n_queries": 200
+  },
+  "k": 10,
+  "ef_search": 64,
+  "selectivity": [
+   0.01,
+   0.05,
+   0.1,
+   0.25,
+   0.5
+  ],
+  "modes": [
+   "post",
+   "traversal",
+   "adaptive"
+  ],
+  "indexes": [
+   {
+    "type": "hnsw",
+    "M": 16,
+    "ef_construction": 100
+   },
+   {
+    "type": "hnswlib",
+    "M": 16,
+    "ef_construction": 100
+   },
+   {
+    "type": "pgvector",
+    "label": "pgvector",
+    "M": 16,
+    "ef_construction": 100
+   },
+   {
+    "type": "pgvector",
+    "label": "pgvector-iterative",
+    "M": 16,
+    "ef_construction": 100,
+    "iterative_scan": "relaxed_order"
+   }
+  ]
+ },
+ "rows": [
+  {
+   "index": "hnsw",
+   "selectivity": 0.01,
+   "matching_items": 104,
+   "mode": "post",
+   "mean_returned": 0.86,
+   "recall": 0.086,
+   "recall_ci95": [
+    0.07250000000000001,
+    0.09949999999999999
+   ],
+   "latency_ms_p50": 1.3287035000075775,
+   "latency_ms_p95": 2.723253549982018,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 858.24
+  },
+  {
+   "index": "hnsw",
+   "selectivity": 0.01,
+   "matching_items": 104,
+   "mode": "traversal",
+   "mean_returned": 0.405,
+   "recall": 0.028000000000000004,
+   "recall_ci95": [
+    0.02,
+    0.038
+   ],
+   "latency_ms_p50": 0.12589700008902582,
+   "latency_ms_p95": 0.1903053500768692,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 48.72
+  },
+  {
+   "index": "hnsw",
+   "selectivity": 0.01,
+   "matching_items": 104,
+   "mode": "adaptive",
+   "mean_returned": 10.0,
+   "recall": 1.0,
+   "recall_ci95": [
+    1.0,
+    1.0
+   ],
+   "latency_ms_p50": 0.06878899989715137,
+   "latency_ms_p95": 0.12482700004738945,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 104.0
+  },
+  {
+   "index": "hnsw",
+   "selectivity": 0.05,
+   "matching_items": 499,
+   "mode": "post",
+   "mean_returned": 2.955,
+   "recall": 0.2955,
+   "recall_ci95": [
+    0.271,
+    0.3190125
+   ],
+   "latency_ms_p50": 1.330512000095041,
+   "latency_ms_p95": 1.801953600113393,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 858.24
+  },
+  {
+   "index": "hnsw",
+   "selectivity": 0.05,
+   "matching_items": 499,
+   "mode": "traversal",
+   "mean_returned": 4.015,
+   "recall": 0.08850000000000001,
+   "recall_ci95": [
+    0.07200000000000001,
+    0.1075
+   ],
+   "latency_ms_p50": 0.2304180000010092,
+   "latency_ms_p95": 0.661148900053375,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 54.42
+  },
+  {
+   "index": "hnsw",
+   "selectivity": 0.05,
+   "matching_items": 499,
+   "mode": "adaptive",
+   "mean_returned": 10.0,
+   "recall": 1.0,
+   "recall_ci95": [
+    1.0,
+    1.0
+   ],
+   "latency_ms_p50": 0.13612899988402205,
+   "latency_ms_p95": 0.2600607000886155,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 499.0
+  },
+  {
+   "index": "hnsw",
+   "selectivity": 0.1,
+   "matching_items": 1028,
+   "mode": "post",
+   "mean_returned": 6.49,
+   "recall": 0.6475,
+   "recall_ci95": [
+    0.6159875,
+    0.6759999999999999
+   ],
+   "latency_ms_p50": 1.2771629999406287,
+   "latency_ms_p95": 1.6679423499908796,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 858.24
+  },
+  {
+   "index": "hnsw",
+   "selectivity": 0.1,
+   "matching_items": 1028,
+   "mode": "traversal",
+   "mean_returned": 8.405,
+   "recall": 0.46049999999999996,
+   "recall_ci95": [
+    0.42097499999999993,
+    0.5009999999999999
+   ],
+   "latency_ms_p50": 1.215216499986127,
+   "latency_ms_p95": 1.601639099999374,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 151.36
+  },
+  {
+   "index": "hnsw",
+   "selectivity": 0.1,
+   "matching_items": 1028,
+   "mode": "adaptive",
+   "mean_returned": 10.0,
+   "recall": 1.0,
+   "recall_ci95": [
+    1.0,
+    1.0
+   ],
+   "latency_ms_p50": 0.23106450009890978,
+   "latency_ms_p95": 0.33342799998763434,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 1028.0
+  },
+  {
+   "index": "hnsw",
+   "selectivity": 0.25,
+   "matching_items": 2509,
+   "mode": "post",
+   "mean_returned": 9.99,
+   "recall": 0.9825,
+   "recall_ci95": [
+    0.9764875000000001,
+    0.988
+   ],
+   "latency_ms_p50": 1.6467184999555684,
+   "latency_ms_p95": 2.5554969999348023,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 858.24
+  },
+  {
+   "index": "hnsw",
+   "selectivity": 0.25,
+   "matching_items": 2509,
+   "mode": "traversal",
+   "mean_returned": 9.9,
+   "recall": 0.8740000000000001,
+   "recall_ci95": [
+    0.8505000000000001,
+    0.8935
+   ],
+   "latency_ms_p50": 2.2393064999732815,
+   "latency_ms_p95": 3.6769851000371996,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 289.47
+  },
+  {
+   "index": "hnsw",
+   "selectivity": 0.25,
+   "matching_items": 2509,
+   "mode": "adaptive",
+   "mean_returned": 10.0,
+   "recall": 1.0,
+   "recall_ci95": [
+    1.0,
+    1.0
+   ],
+   "latency_ms_p50": 0.6780045000596147,
+   "latency_ms_p95": 0.8907542498945986,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 2509.0
+  },
+  {
+   "index": "hnsw",
+   "selectivity": 0.5,
+   "matching_items": 4970,
+   "mode": "post",
+   "mean_returned": 10.0,
+   "recall": 0.9915,
+   "recall_ci95": [
+    0.9870000000000002,
+    0.9954999999999999
+   ],
+   "latency_ms_p50": 2.17418649992851,
+   "latency_ms_p95": 3.659519099926454,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 858.24
+  },
+  {
+   "index": "hnsw",
+   "selectivity": 0.5,
+   "matching_items": 4970,
+   "mode": "traversal",
+   "mean_returned": 10.0,
+   "recall": 0.9725,
+   "recall_ci95": [
+    0.9634999999999999,
+    0.9805000000000001
+   ],
+   "latency_ms_p50": 2.3759595000001354,
+   "latency_ms_p95": 6.397795149848659,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 481.69
+  },
+  {
+   "index": "hnsw",
+   "selectivity": 0.5,
+   "matching_items": 4970,
+   "mode": "adaptive",
+   "mean_returned": 10.0,
+   "recall": 1.0,
+   "recall_ci95": [
+    1.0,
+    1.0
+   ],
+   "latency_ms_p50": 5.793631000074129,
+   "latency_ms_p95": 8.98027474988794,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 2337.79
+  },
+  {
+   "index": "hnswlib",
+   "selectivity": 0.01,
+   "matching_items": 104,
+   "mode": "builtin",
+   "mean_returned": 10.0,
+   "recall": 1.0,
+   "recall_ci95": [
+    1.0,
+    1.0
+   ],
+   "latency_ms_p50": 3.6857560000953526,
+   "latency_ms_p95": 4.770119849968068,
+   "invalid_results": 0,
+   "n_queries": 200
+  },
+  {
+   "index": "hnswlib",
+   "selectivity": 0.05,
+   "matching_items": 499,
+   "mode": "builtin",
+   "mean_returned": 10.0,
+   "recall": 1.0,
+   "recall_ci95": [
+    1.0,
+    1.0
+   ],
+   "latency_ms_p50": 1.3300809999918783,
+   "latency_ms_p95": 1.8121051500202154,
+   "invalid_results": 0,
+   "n_queries": 200
+  },
+  {
+   "index": "hnswlib",
+   "selectivity": 0.1,
+   "matching_items": 1028,
+   "mode": "builtin",
+   "mean_returned": 10.0,
+   "recall": 1.0,
+   "recall_ci95": [
+    1.0,
+    1.0
+   ],
+   "latency_ms_p50": 1.1632205000751128,
+   "latency_ms_p95": 1.7110654999214596,
+   "invalid_results": 0,
+   "n_queries": 200
+  },
+  {
+   "index": "hnswlib",
+   "selectivity": 0.25,
+   "matching_items": 2509,
+   "mode": "builtin",
+   "mean_returned": 10.0,
+   "recall": 1.0,
+   "recall_ci95": [
+    1.0,
+    1.0
+   ],
+   "latency_ms_p50": 1.014014500015037,
+   "latency_ms_p95": 1.4528717001553546,
+   "invalid_results": 0,
+   "n_queries": 200
+  },
+  {
+   "index": "hnswlib",
+   "selectivity": 0.5,
+   "matching_items": 4970,
+   "mode": "builtin",
+   "mean_returned": 10.0,
+   "recall": 0.9995,
+   "recall_ci95": [
+    0.9984999999999999,
+    1.0
+   ],
+   "latency_ms_p50": 1.2294790000169087,
+   "latency_ms_p95": 1.6727674000208024,
+   "invalid_results": 0,
+   "n_queries": 200
+  },
+  {
+   "index": "pgvector",
+   "selectivity": 0.01,
+   "matching_items": 104,
+   "mode": "builtin",
+   "mean_returned": 10.0,
+   "recall": 1.0,
+   "recall_ci95": [
+    1.0,
+    1.0
+   ],
+   "latency_ms_p50": 1.4890180000293185,
+   "latency_ms_p95": 1.9557625000288679,
+   "invalid_results": 0,
+   "n_queries": 200
+  },
+  {
+   "index": "pgvector",
+   "selectivity": 0.05,
+   "matching_items": 499,
+   "mode": "builtin",
+   "mean_returned": 2.955,
+   "recall": 0.2955,
+   "recall_ci95": [
+    0.272,
+    0.3200125
+   ],
+   "latency_ms_p50": 1.2546254999961093,
+   "latency_ms_p95": 1.837300499914818,
+   "invalid_results": 0,
+   "n_queries": 200
+  },
+  {
+   "index": "pgvector",
+   "selectivity": 0.1,
+   "matching_items": 1028,
+   "mode": "builtin",
+   "mean_returned": 6.505,
+   "recall": 0.6505,
+   "recall_ci95": [
+    0.618475,
+    0.68
+   ],
+   "latency_ms_p50": 1.2816749998592059,
+   "latency_ms_p95": 1.9187669999382704,
+   "invalid_results": 0,
+   "n_queries": 200
+  },
+  {
+   "index": "pgvector",
+   "selectivity": 0.25,
+   "matching_items": 2509,
+   "mode": "builtin",
+   "mean_returned": 9.985,
+   "recall": 0.9875,
+   "recall_ci95": [
+    0.982,
+    0.9925
+   ],
+   "latency_ms_p50": 1.1953680000260647,
+   "latency_ms_p95": 1.7948293999893392,
+   "invalid_results": 0,
+   "n_queries": 200
+  },
+  {
+   "index": "pgvector",
+   "selectivity": 0.5,
+   "matching_items": 4970,
+   "mode": "builtin",
+   "mean_returned": 10.0,
+   "recall": 0.9934999999999999,
+   "recall_ci95": [
+    0.99,
+    0.9965
+   ],
+   "latency_ms_p50": 1.204315500103803,
+   "latency_ms_p95": 1.7187487000001056,
+   "invalid_results": 0,
+   "n_queries": 200
+  },
+  {
+   "index": "pgvector-iterative",
+   "selectivity": 0.01,
+   "matching_items": 104,
+   "mode": "builtin",
+   "mean_returned": 10.0,
+   "recall": 1.0,
+   "recall_ci95": [
+    1.0,
+    1.0
+   ],
+   "latency_ms_p50": 1.7171665000432768,
+   "latency_ms_p95": 3.3420367999383402,
+   "invalid_results": 0,
+   "n_queries": 200
+  },
+  {
+   "index": "pgvector-iterative",
+   "selectivity": 0.05,
+   "matching_items": 499,
+   "mode": "builtin",
+   "mean_returned": 10.0,
+   "recall": 0.9984999999999999,
+   "recall_ci95": [
+    0.9965,
+    1.0
+   ],
+   "latency_ms_p50": 2.7812085000959996,
+   "latency_ms_p95": 4.8368786499850085,
+   "invalid_results": 0,
+   "n_queries": 200
+  },
+  {
+   "index": "pgvector-iterative",
+   "selectivity": 0.1,
+   "matching_items": 1028,
+   "mode": "builtin",
+   "mean_returned": 10.0,
+   "recall": 0.9975,
+   "recall_ci95": [
+    0.995,
+    0.9995
+   ],
+   "latency_ms_p50": 1.9167295000670492,
+   "latency_ms_p95": 2.9846352499475866,
+   "invalid_results": 0,
+   "n_queries": 200
+  },
+  {
+   "index": "pgvector-iterative",
+   "selectivity": 0.25,
+   "matching_items": 2509,
+   "mode": "builtin",
+   "mean_returned": 10.0,
+   "recall": 0.9895,
+   "recall_ci95": [
+    0.9840000000000001,
+    0.9944999999999999
+   ],
+   "latency_ms_p50": 1.396016000057898,
+   "latency_ms_p95": 1.943326100104059,
+   "invalid_results": 0,
+   "n_queries": 200
+  },
+  {
+   "index": "pgvector-iterative",
+   "selectivity": 0.5,
+   "matching_items": 4970,
+   "mode": "builtin",
+   "mean_returned": 10.0,
+   "recall": 0.993,
+   "recall_ci95": [
+    0.9895,
+    0.9960000000000001
+   ],
+   "latency_ms_p50": 1.496500500024922,
+   "latency_ms_p95": 2.533238449962027,
+   "invalid_results": 0,
+   "n_queries": 200
+  }
+ ],
+ "environment": {
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+  "machine": "x86_64"
+ },
+ "created": "2026-11-09T01:54:06+00:00",
+ "wall_time_s": 56.94099789699999
+}

@@ -1,0 +1,519 @@
+{
+ "name": "churn_delete",
+ "experiment": "churn",
+ "seed": 0,
+ "dataset": {
+  "name": "glove-25-angular",
+  "metric": "cosine",
+  "dim": 25,
+  "n_base": 5000,
+  "n_queries": 200,
+  "n_pool": 5000,
+  "source": "http://ann-benchmarks.com/glove-25-angular.hdf5",
+  "full_train_size": 1183514,
+  "full_test_size": 10000,
+  "subsample_seed": 0
+ },
+ "workload": {
+  "name": "churn_delete",
+  "experiment": "churn",
+  "seed": 0,
+  "dataset": {
+   "name": "glove-25",
+   "n_base": 5000,
+   "n_queries": 200
+  },
+  "index": {
+   "type": "hnsw",
+   "M": 16,
+   "ef_construction": 100
+  },
+  "k": 10,
+  "mode": "delete",
+  "fractions": [
+   0.0,
+   0.1,
+   0.25,
+   0.5,
+   0.75,
+   0.9
+  ],
+  "ef_search": [
+   16,
+   64
+  ],
+  "rebuild": true
+ },
+ "rows": [
+  {
+   "index": "hnsw",
+   "churn_fraction": 0.0,
+   "mode": "delete",
+   "state": "churned",
+   "tombstone_fraction": 0.0,
+   "n_live": 5000,
+   "ef_search": 16,
+   "selectivity": null,
+   "rebuild_time_s": 0.0,
+   "recall": 0.9229999999999999,
+   "recall_ci95": [
+    0.9095,
+    0.9360125000000002
+   ],
+   "latency_ms_p50": 0.9255500008293893,
+   "latency_ms_p95": 1.3297900010002193,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 310.065
+  },
+  {
+   "index": "hnsw",
+   "churn_fraction": 0.0,
+   "mode": "delete",
+   "state": "churned",
+   "tombstone_fraction": 0.0,
+   "n_live": 5000,
+   "ef_search": 64,
+   "selectivity": null,
+   "rebuild_time_s": 0.0,
+   "recall": 0.9984999999999999,
+   "recall_ci95": [
+    0.9965,
+    1.0
+   ],
+   "latency_ms_p50": 2.5668499984021764,
+   "latency_ms_p95": 3.303075000258104,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 791.91
+  },
+  {
+   "index": "hnsw",
+   "churn_fraction": 0.1,
+   "mode": "delete",
+   "state": "churned",
+   "tombstone_fraction": 0.1,
+   "n_live": 4500,
+   "ef_search": 16,
+   "selectivity": null,
+   "rebuild_time_s": 0.0,
+   "recall": 0.9325000000000001,
+   "recall_ci95": [
+    0.9200000000000002,
+    0.945
+   ],
+   "latency_ms_p50": 2.1735999998782063,
+   "latency_ms_p95": 5.2024949991391605,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 332.505
+  },
+  {
+   "index": "hnsw",
+   "churn_fraction": 0.1,
+   "mode": "delete",
+   "state": "churned",
+   "tombstone_fraction": 0.1,
+   "n_live": 4500,
+   "ef_search": 64,
+   "selectivity": null,
+   "rebuild_time_s": 0.0,
+   "recall": 0.9984999999999999,
+   "recall_ci95": [
+    0.9965,
+    1.0
+   ],
+   "latency_ms_p50": 4.718900001535076,
+   "latency_ms_p95": 24.14794500036804,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 857.975
+  },
+  {
+   "index": "hnsw",
+   "churn_fraction": 0.1,
+   "mode": "delete",
+   "state": "rebuilt",
+   "tombstone_fraction": 0.0,
+   "n_live": 4500,
+   "ef_search": 16,
+   "selectivity": null,
+   "rebuild_time_s": 42.22525999999925,
+   "recall": 0.929,
+   "recall_ci95": [
+    0.9149875000000001,
+    0.9434999999999999
+   ],
+   "latency_ms_p50": 1.0310000016033882,
+   "latency_ms_p95": 1.481704999605426,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 308.43
+  },
+  {
+   "index": "hnsw",
+   "churn_fraction": 0.1,
+   "mode": "delete",
+   "state": "rebuilt",
+   "tombstone_fraction": 0.0,
+   "n_live": 4500,
+   "ef_search": 64,
+   "selectivity": null,
+   "rebuild_time_s": 42.22525999999925,
+   "recall": 0.998,
+   "recall_ci95": [
+    0.996,
+    0.9995
+   ],
+   "latency_ms_p50": 3.192449998095981,
+   "latency_ms_p95": 4.308675001266237,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 783.35
+  },
+  {
+   "index": "hnsw",
+   "churn_fraction": 0.25,
+   "mode": "delete",
+   "state": "churned",
+   "tombstone_fraction": 0.25,
+   "n_live": 3750,
+   "ef_search": 16,
+   "selectivity": null,
+   "rebuild_time_s": 0.0,
+   "recall": 0.9465,
+   "recall_ci95": [
+    0.935,
+    0.9575125
+   ],
+   "latency_ms_p50": 0.33674999940558337,
+   "latency_ms_p95": 0.40891000226110913,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 376.37
+  },
+  {
+   "index": "hnsw",
+   "churn_fraction": 0.25,
+   "mode": "delete",
+   "state": "churned",
+   "tombstone_fraction": 0.25,
+   "n_live": 3750,
+   "ef_search": 64,
+   "selectivity": null,
+   "rebuild_time_s": 0.0,
+   "recall": 0.9975,
+   "recall_ci95": [
+    0.9954999999999999,
+    0.9995
+   ],
+   "latency_ms_p50": 1.0783999987324933,
+   "latency_ms_p95": 1.371970001673617,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 972.975
+  },
+  {
+   "index": "hnsw",
+   "churn_fraction": 0.25,
+   "mode": "delete",
+   "state": "rebuilt",
+   "tombstone_fraction": 0.0,
+   "n_live": 3750,
+   "ef_search": 16,
+   "selectivity": null,
+   "rebuild_time_s": 18.0373768999998,
+   "recall": 0.94,
+   "recall_ci95": [
+    0.9280000000000002,
+    0.9515
+   ],
+   "latency_ms_p50": 0.2768000013020355,
+   "latency_ms_p95": 0.3793449981458251,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 303.155
+  },
+  {
+   "index": "hnsw",
+   "churn_fraction": 0.25,
+   "mode": "delete",
+   "state": "rebuilt",
+   "tombstone_fraction": 0.0,
+   "n_live": 3750,
+   "ef_search": 64,
+   "selectivity": null,
+   "rebuild_time_s": 18.0373768999998,
+   "recall": 0.9975,
+   "recall_ci95": [
+    0.9945,
+    0.9995
+   ],
+   "latency_ms_p50": 0.8218499988288386,
+   "latency_ms_p95": 1.1260549996222826,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 763.455
+  },
+  {
+   "index": "hnsw",
+   "churn_fraction": 0.5,
+   "mode": "delete",
+   "state": "churned",
+   "tombstone_fraction": 0.5,
+   "n_live": 2500,
+   "ef_search": 16,
+   "selectivity": null,
+   "rebuild_time_s": 0.0,
+   "recall": 0.9664999999999999,
+   "recall_ci95": [
+    0.9580000000000001,
+    0.9745
+   ],
+   "latency_ms_p50": 2.01434999871708,
+   "latency_ms_p95": 3.3350649988278738,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 487.92
+  },
+  {
+   "index": "hnsw",
+   "churn_fraction": 0.5,
+   "mode": "delete",
+   "state": "churned",
+   "tombstone_fraction": 0.5,
+   "n_live": 2500,
+   "ef_search": 64,
+   "selectivity": null,
+   "rebuild_time_s": 0.0,
+   "recall": 0.9990000000000001,
+   "recall_ci95": [
+    0.9975,
+    1.0
+   ],
+   "latency_ms_p50": 8.979199999885168,
+   "latency_ms_p95": 13.68395000026794,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 1272.655
+  },
+  {
+   "index": "hnsw",
+   "churn_fraction": 0.5,
+   "mode": "delete",
+   "state": "rebuilt",
+   "tombstone_fraction": 0.0,
+   "n_live": 2500,
+   "ef_search": 16,
+   "selectivity": null,
+   "rebuild_time_s": 15.282758999997895,
+   "recall": 0.95,
+   "recall_ci95": [
+    0.9380000000000002,
+    0.9615
+   ],
+   "latency_ms_p50": 1.267550000193296,
+   "latency_ms_p95": 2.415414998358755,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 284.705
+  },
+  {
+   "index": "hnsw",
+   "churn_fraction": 0.5,
+   "mode": "delete",
+   "state": "rebuilt",
+   "tombstone_fraction": 0.0,
+   "n_live": 2500,
+   "ef_search": 64,
+   "selectivity": null,
+   "rebuild_time_s": 15.282758999997895,
+   "recall": 0.9990000000000001,
+   "recall_ci95": [
+    0.9975,
+    1.0
+   ],
+   "latency_ms_p50": 4.120199999306351,
+   "latency_ms_p95": 7.336484999177625,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 700.82
+  },
+  {
+   "index": "hnsw",
+   "churn_fraction": 0.75,
+   "mode": "delete",
+   "state": "churned",
+   "tombstone_fraction": 0.75,
+   "n_live": 1250,
+   "ef_search": 16,
+   "selectivity": null,
+   "rebuild_time_s": 0.0,
+   "recall": 0.981,
+   "recall_ci95": [
+    0.9740000000000001,
+    0.9875
+   ],
+   "latency_ms_p50": 3.487850000965409,
+   "latency_ms_p95": 5.422425001233932,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 774.275
+  },
+  {
+   "index": "hnsw",
+   "churn_fraction": 0.75,
+   "mode": "delete",
+   "state": "churned",
+   "tombstone_fraction": 0.75,
+   "n_live": 1250,
+   "ef_search": 64,
+   "selectivity": null,
+   "rebuild_time_s": 0.0,
+   "recall": 1.0,
+   "recall_ci95": [
+    1.0,
+    1.0
+   ],
+   "latency_ms_p50": 17.934400000740425,
+   "latency_ms_p95": 26.15442000169423,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 1980.565
+  },
+  {
+   "index": "hnsw",
+   "churn_fraction": 0.75,
+   "mode": "delete",
+   "state": "rebuilt",
+   "tombstone_fraction": 0.0,
+   "n_live": 1250,
+   "ef_search": 16,
+   "selectivity": null,
+   "rebuild_time_s": 13.880526600001758,
+   "recall": 0.9625,
+   "recall_ci95": [
+    0.9520000000000001,
+    0.9715125
+   ],
+   "latency_ms_p50": 1.5774999992572702,
+   "latency_ms_p95": 2.3283150008865046,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 246.685
+  },
+  {
+   "index": "hnsw",
+   "churn_fraction": 0.75,
+   "mode": "delete",
+   "state": "rebuilt",
+   "tombstone_fraction": 0.0,
+   "n_live": 1250,
+   "ef_search": 64,
+   "selectivity": null,
+   "rebuild_time_s": 13.880526600001758,
+   "recall": 0.9990000000000001,
+   "recall_ci95": [
+    0.9975,
+    1.0
+   ],
+   "latency_ms_p50": 3.705699999045464,
+   "latency_ms_p95": 5.081035000512202,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 578.64
+  },
+  {
+   "index": "hnsw",
+   "churn_fraction": 0.9,
+   "mode": "delete",
+   "state": "churned",
+   "tombstone_fraction": 0.9,
+   "n_live": 500,
+   "ef_search": 16,
+   "selectivity": null,
+   "rebuild_time_s": 0.0,
+   "recall": 0.9969999999999999,
+   "recall_ci95": [
+    0.9945,
+    0.9990000000000001
+   ],
+   "latency_ms_p50": 7.517800000641728,
+   "latency_ms_p95": 14.71246500077541,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 1456.245
+  },
+  {
+   "index": "hnsw",
+   "churn_fraction": 0.9,
+   "mode": "delete",
+   "state": "churned",
+   "tombstone_fraction": 0.9,
+   "n_live": 500,
+   "ef_search": 64,
+   "selectivity": null,
+   "rebuild_time_s": 0.0,
+   "recall": 1.0,
+   "recall_ci95": [
+    1.0,
+    1.0
+   ],
+   "latency_ms_p50": 28.48134999840113,
+   "latency_ms_p95": 45.29035000105068,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 3284.76
+  },
+  {
+   "index": "hnsw",
+   "churn_fraction": 0.9,
+   "mode": "delete",
+   "state": "rebuilt",
+   "tombstone_fraction": 0.0,
+   "n_live": 500,
+   "ef_search": 16,
+   "selectivity": null,
+   "rebuild_time_s": 3.590106300001935,
+   "recall": 0.9815,
+   "recall_ci95": [
+    0.9745,
+    0.9875
+   ],
+   "latency_ms_p50": 1.0457000007590977,
+   "latency_ms_p95": 1.4967099987188701,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 198.72
+  },
+  {
+   "index": "hnsw",
+   "churn_fraction": 0.9,
+   "mode": "delete",
+   "state": "rebuilt",
+   "tombstone_fraction": 0.0,
+   "n_live": 500,
+   "ef_search": 64,
+   "selectivity": null,
+   "rebuild_time_s": 3.590106300001935,
+   "recall": 1.0,
+   "recall_ci95": [
+    1.0,
+    1.0
+   ],
+   "latency_ms_p50": 2.880100000766106,
+   "latency_ms_p95": 4.2595299983076975,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 391.665
+  }
+ ],
+ "environment": {
+  "python": "3.13.7",
+  "numpy": "2.5.4",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64"
+ },
+ "created": "2026-11-09T01:34:16+00:00",
+ "wall_time_s": 155.67991540000003
+}

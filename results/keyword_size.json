@@ -1,0 +1,44 @@
+{
+ "name": "keyword_size",
+ "experiment": "keyword_size",
+ "seed": 0,
+ "dataset": {
+  "name": "beir-scifact",
+  "n_docs": 5183,
+  "n_queries": 300,
+  "source": "huggingface.co/datasets/BeIR/scifact (+ scifact-qrels)",
+  "split": "test"
+ },
+ "workload": {
+  "name": "keyword_size",
+  "experiment": "keyword_size",
+  "seed": 0,
+  "flush_every": 1000
+ },
+ "rows": [
+  {
+   "compressed_postings": false,
+   "postings_bytes": 5071568,
+   "disk_bytes": 6234802,
+   "bytes_per_doc": 1202.933050356936,
+   "build_and_merge_time_s": 4.913423599999078,
+   "n_docs": 5183
+  },
+  {
+   "compressed_postings": true,
+   "postings_bytes": 1389576,
+   "disk_bytes": 2519490,
+   "bytes_per_doc": 486.10650202585373,
+   "build_and_merge_time_s": 13.290671499999007,
+   "n_docs": 5183
+  }
+ ],
+ "environment": {
+  "python": "3.13.7",
+  "numpy": "2.5.4",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64"
+ },
+ "created": "2026-11-09T01:36:32+00:00",
+ "wall_time_s": 20.049211800000194
+}

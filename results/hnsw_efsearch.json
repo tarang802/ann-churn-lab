@@ -1,0 +1,147 @@
+{
+ "name": "hnsw_efsearch",
+ "experiment": "efsearch_sweep",
+ "seed": 0,
+ "dataset": {
+  "name": "glove-25-angular",
+  "metric": "cosine",
+  "dim": 25,
+  "n_base": 10000,
+  "n_queries": 200,
+  "n_pool": 10000,
+  "source": "http://ann-benchmarks.com/glove-25-angular.hdf5",
+  "full_train_size": 1183514,
+  "full_test_size": 10000,
+  "subsample_seed": 0
+ },
+ "workload": {
+  "name": "hnsw_efsearch",
+  "experiment": "efsearch_sweep",
+  "seed": 0,
+  "dataset": {
+   "name": "glove-25",
+   "n_base": 10000,
+   "n_queries": 200
+  },
+  "index": {
+   "type": "hnsw",
+   "M": 16,
+   "ef_construction": 100
+  },
+  "k": 10,
+  "ef_search": [
+   10,
+   20,
+   40,
+   80,
+   160,
+   320
+  ]
+ },
+ "rows": [
+  {
+   "index": "hnsw",
+   "ef_search": 10,
+   "recall": 0.865,
+   "recall_ci95": [
+    0.845,
+    0.8845000000000001
+   ],
+   "latency_ms_p50": 0.29429999995045364,
+   "latency_ms_p95": 0.5119600018588241,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 253.09,
+   "build_time_s": 28.59973330000139,
+   "train_time_s": 0.0
+  },
+  {
+   "index": "hnsw",
+   "ef_search": 20,
+   "recall": 0.9490000000000001,
+   "recall_ci95": [
+    0.9370000000000002,
+    0.9595000000000001
+   ],
+   "latency_ms_p50": 0.4733500009024283,
+   "latency_ms_p95": 0.77497500096797,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 381.04,
+   "build_time_s": 28.59973330000139,
+   "train_time_s": 0.0
+  },
+  {
+   "index": "hnsw",
+   "ef_search": 40,
+   "recall": 0.9880000000000001,
+   "recall_ci95": [
+    0.9825000000000002,
+    0.9925
+   ],
+   "latency_ms_p50": 0.7577999986096984,
+   "latency_ms_p95": 1.4960450005673895,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 611.815,
+   "build_time_s": 28.59973330000139,
+   "train_time_s": 0.0
+  },
+  {
+   "index": "hnsw",
+   "ef_search": 80,
+   "recall": 0.9984999999999999,
+   "recall_ci95": [
+    0.9965,
+    1.0
+   ],
+   "latency_ms_p50": 5.080299997644033,
+   "latency_ms_p95": 9.04293499788764,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 1008.665,
+   "build_time_s": 28.59973330000139,
+   "train_time_s": 0.0
+  },
+  {
+   "index": "hnsw",
+   "ef_search": 160,
+   "recall": 0.9995,
+   "recall_ci95": [
+    0.9984999999999999,
+    1.0
+   ],
+   "latency_ms_p50": 8.47079999948619,
+   "latency_ms_p95": 14.362889999938485,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 1658.885,
+   "build_time_s": 28.59973330000139,
+   "train_time_s": 0.0
+  },
+  {
+   "index": "hnsw",
+   "ef_search": 320,
+   "recall": 1.0,
+   "recall_ci95": [
+    1.0,
+    1.0
+   ],
+   "latency_ms_p50": 14.406399999643327,
+   "latency_ms_p95": 21.47773999913624,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 2684.99,
+   "build_time_s": 28.59973330000139,
+   "train_time_s": 0.0
+  }
+ ],
+ "environment": {
+  "python": "3.13.7",
+  "numpy": "2.5.4",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64"
+ },
+ "created": "2026-11-09T01:37:53+00:00",
+ "wall_time_s": 35.94242200000008
+}

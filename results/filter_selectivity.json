@@ -1,0 +1,311 @@
+{
+ "name": "filter_selectivity",
+ "experiment": "filter_selectivity",
+ "seed": 0,
+ "dataset": {
+  "name": "glove-25-angular",
+  "metric": "cosine",
+  "dim": 25,
+  "n_base": 10000,
+  "n_queries": 200,
+  "n_pool": 10000,
+  "source": "http://ann-benchmarks.com/glove-25-angular.hdf5",
+  "full_train_size": 1183514,
+  "full_test_size": 10000,
+  "subsample_seed": 0
+ },
+ "workload": {
+  "name": "filter_selectivity",
+  "experiment": "filter_selectivity",
+  "seed": 0,
+  "dataset": {
+   "name": "glove-25",
+   "n_base": 10000,
+   "n_queries": 200
+  },
+  "index": {
+   "type": "hnsw",
+   "M": 16,
+   "ef_construction": 100
+  },
+  "k": 10,
+  "ef_search": 64,
+  "selectivity": [
+   0.01,
+   0.05,
+   0.1,
+   0.25,
+   0.5
+  ],
+  "modes": [
+   "post",
+   "traversal",
+   "adaptive"
+  ]
+ },
+ "rows": [
+  {
+   "index": "hnsw",
+   "selectivity": 0.01,
+   "matching_items": 104,
+   "mode": "post",
+   "mean_returned": 0.86,
+   "recall": 0.086,
+   "recall_ci95": [
+    0.07250000000000001,
+    0.09949999999999999
+   ],
+   "latency_ms_p50": 3.571600000213948,
+   "latency_ms_p95": 5.486515000848151,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 858.24
+  },
+  {
+   "index": "hnsw",
+   "selectivity": 0.01,
+   "matching_items": 104,
+   "mode": "traversal",
+   "mean_returned": 0.405,
+   "recall": 0.028000000000000004,
+   "recall_ci95": [
+    0.02,
+    0.038
+   ],
+   "latency_ms_p50": 0.3947000004700385,
+   "latency_ms_p95": 0.6066799993277526,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 48.72
+  },
+  {
+   "index": "hnsw",
+   "selectivity": 0.01,
+   "matching_items": 104,
+   "mode": "adaptive",
+   "mean_returned": 10.0,
+   "recall": 1.0,
+   "recall_ci95": [
+    1.0,
+    1.0
+   ],
+   "latency_ms_p50": 0.27594999846769497,
+   "latency_ms_p95": 0.891694999518221,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 104.0
+  },
+  {
+   "index": "hnsw",
+   "selectivity": 0.05,
+   "matching_items": 499,
+   "mode": "post",
+   "mean_returned": 2.955,
+   "recall": 0.2955,
+   "recall_ci95": [
+    0.271,
+    0.3190125
+   ],
+   "latency_ms_p50": 3.9394499981426634,
+   "latency_ms_p95": 13.036145000296525,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 858.24
+  },
+  {
+   "index": "hnsw",
+   "selectivity": 0.05,
+   "matching_items": 499,
+   "mode": "traversal",
+   "mean_returned": 4.015,
+   "recall": 0.08850000000000001,
+   "recall_ci95": [
+    0.07200000000000001,
+    0.1075
+   ],
+   "latency_ms_p50": 0.7355999987339601,
+   "latency_ms_p95": 1.8974000016896722,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 54.42
+  },
+  {
+   "index": "hnsw",
+   "selectivity": 0.05,
+   "matching_items": 499,
+   "mode": "adaptive",
+   "mean_returned": 10.0,
+   "recall": 1.0,
+   "recall_ci95": [
+    1.0,
+    1.0
+   ],
+   "latency_ms_p50": 0.3954999992856756,
+   "latency_ms_p95": 0.6642500007728813,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 499.0
+  },
+  {
+   "index": "hnsw",
+   "selectivity": 0.1,
+   "matching_items": 1028,
+   "mode": "post",
+   "mean_returned": 6.49,
+   "recall": 0.6475,
+   "recall_ci95": [
+    0.6159875,
+    0.6759999999999999
+   ],
+   "latency_ms_p50": 3.750949999812292,
+   "latency_ms_p95": 5.667985000400221,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 858.24
+  },
+  {
+   "index": "hnsw",
+   "selectivity": 0.1,
+   "matching_items": 1028,
+   "mode": "traversal",
+   "mean_returned": 8.405,
+   "recall": 0.46049999999999996,
+   "recall_ci95": [
+    0.42097499999999993,
+    0.5009999999999999
+   ],
+   "latency_ms_p50": 3.3114500001829583,
+   "latency_ms_p95": 4.8848200003703806,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 151.36
+  },
+  {
+   "index": "hnsw",
+   "selectivity": 0.1,
+   "matching_items": 1028,
+   "mode": "adaptive",
+   "mean_returned": 10.0,
+   "recall": 1.0,
+   "recall_ci95": [
+    1.0,
+    1.0
+   ],
+   "latency_ms_p50": 0.6950999995751772,
+   "latency_ms_p95": 1.1819300028946595,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 1028.0
+  },
+  {
+   "index": "hnsw",
+   "selectivity": 0.25,
+   "matching_items": 2509,
+   "mode": "post",
+   "mean_returned": 9.99,
+   "recall": 0.9825,
+   "recall_ci95": [
+    0.9764875000000001,
+    0.988
+   ],
+   "latency_ms_p50": 4.899250001471955,
+   "latency_ms_p95": 8.333490000950405,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 858.24
+  },
+  {
+   "index": "hnsw",
+   "selectivity": 0.25,
+   "matching_items": 2509,
+   "mode": "traversal",
+   "mean_returned": 9.9,
+   "recall": 0.8740000000000001,
+   "recall_ci95": [
+    0.8505000000000001,
+    0.8935
+   ],
+   "latency_ms_p50": 5.106049999085371,
+   "latency_ms_p95": 14.217524999730808,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 289.47
+  },
+  {
+   "index": "hnsw",
+   "selectivity": 0.25,
+   "matching_items": 2509,
+   "mode": "adaptive",
+   "mean_returned": 10.0,
+   "recall": 1.0,
+   "recall_ci95": [
+    1.0,
+    1.0
+   ],
+   "latency_ms_p50": 1.5677499995945254,
+   "latency_ms_p95": 2.659430000858265,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 2509.0
+  },
+  {
+   "index": "hnsw",
+   "selectivity": 0.5,
+   "matching_items": 4970,
+   "mode": "post",
+   "mean_returned": 10.0,
+   "recall": 0.9915,
+   "recall_ci95": [
+    0.9870000000000002,
+    0.9954999999999999
+   ],
+   "latency_ms_p50": 5.592600000454695,
+   "latency_ms_p95": 8.809104999818366,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 858.24
+  },
+  {
+   "index": "hnsw",
+   "selectivity": 0.5,
+   "matching_items": 4970,
+   "mode": "traversal",
+   "mean_returned": 10.0,
+   "recall": 0.9725,
+   "recall_ci95": [
+    0.9634999999999999,
+    0.9805000000000001
+   ],
+   "latency_ms_p50": 5.753800000093179,
+   "latency_ms_p95": 9.88259500063577,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 481.69
+  },
+  {
+   "index": "hnsw",
+   "selectivity": 0.5,
+   "matching_items": 4970,
+   "mode": "adaptive",
+   "mean_returned": 10.0,
+   "recall": 1.0,
+   "recall_ci95": [
+    1.0,
+    1.0
+   ],
+   "latency_ms_p50": 14.692900000227382,
+   "latency_ms_p95": 21.7116600006193,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 2337.79
+  }
+ ],
+ "environment": {
+  "python": "3.13.7",
+  "numpy": "2.5.4",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64"
+ },
+ "created": "2026-11-09T01:47:15+00:00",
+ "wall_time_s": 62.20556190000207
+}

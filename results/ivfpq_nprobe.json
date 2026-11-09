@@ -1,0 +1,281 @@
+{
+ "name": "ivfpq_nprobe",
+ "experiment": "nprobe_sweep",
+ "seed": 0,
+ "dataset": {
+  "name": "glove-25-angular",
+  "metric": "cosine",
+  "dim": 25,
+  "n_base": 10000,
+  "n_queries": 200,
+  "n_pool": 10000,
+  "source": "http://ann-benchmarks.com/glove-25-angular.hdf5",
+  "full_train_size": 1183514,
+  "full_test_size": 10000,
+  "subsample_seed": 0
+ },
+ "workload": {
+  "name": "ivfpq_nprobe",
+  "experiment": "nprobe_sweep",
+  "seed": 0,
+  "dataset": {
+   "name": "glove-25",
+   "n_base": 10000,
+   "n_queries": 200
+  },
+  "index": {
+   "type": "ivfpq",
+   "nlist": 100,
+   "m": 5,
+   "nbits": 8
+  },
+  "k": 10,
+  "nprobe": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   32,
+   64
+  ],
+  "rescore": [
+   0,
+   4
+  ]
+ },
+ "rows": [
+  {
+   "nprobe": 1,
+   "rescore": 0,
+   "recall": 0.41350000000000003,
+   "recall_ci95": [
+    0.3804875,
+    0.44301250000000003
+   ],
+   "latency_ms_p50": 0.8968999991338933,
+   "latency_ms_p95": 7.674060000499591,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 118.26,
+   "build_time_s": 10.032781799996883,
+   "train_time_s": 6.054602199998044
+  },
+  {
+   "nprobe": 2,
+   "rescore": 0,
+   "recall": 0.509,
+   "recall_ci95": [
+    0.48,
+    0.5385125
+   ],
+   "latency_ms_p50": 0.6787500005884795,
+   "latency_ms_p95": 3.6417300012544715,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 227.495,
+   "build_time_s": 10.032781799996883,
+   "train_time_s": 6.054602199998044
+  },
+  {
+   "nprobe": 4,
+   "rescore": 0,
+   "recall": 0.572,
+   "recall_ci95": [
+    0.5445,
+    0.5980125
+   ],
+   "latency_ms_p50": 1.1278499987383839,
+   "latency_ms_p95": 3.714245001719973,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 443.775,
+   "build_time_s": 10.032781799996883,
+   "train_time_s": 6.054602199998044
+  },
+  {
+   "nprobe": 8,
+   "rescore": 0,
+   "recall": 0.5920000000000001,
+   "recall_ci95": [
+    0.569,
+    0.6135
+   ],
+   "latency_ms_p50": 3.111449999778415,
+   "latency_ms_p95": 5.71635500054981,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 847.81,
+   "build_time_s": 10.032781799996883,
+   "train_time_s": 6.054602199998044
+  },
+  {
+   "nprobe": 16,
+   "rescore": 0,
+   "recall": 0.6025,
+   "recall_ci95": [
+    0.581,
+    0.6235124999999999
+   ],
+   "latency_ms_p50": 5.145500001162873,
+   "latency_ms_p95": 11.32268499786732,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 1656.61,
+   "build_time_s": 10.032781799996883,
+   "train_time_s": 6.054602199998044
+  },
+  {
+   "nprobe": 32,
+   "rescore": 0,
+   "recall": 0.61,
+   "recall_ci95": [
+    0.5894875,
+    0.6299999999999999
+   ],
+   "latency_ms_p50": 6.045950000043376,
+   "latency_ms_p95": 10.25489500043477,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 3254.49,
+   "build_time_s": 10.032781799996883,
+   "train_time_s": 6.054602199998044
+  },
+  {
+   "nprobe": 64,
+   "rescore": 0,
+   "recall": 0.6115,
+   "recall_ci95": [
+    0.591,
+    0.631
+   ],
+   "latency_ms_p50": 3.560350001862389,
+   "latency_ms_p95": 5.111804999978624,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 6479.75,
+   "build_time_s": 10.032781799996883,
+   "train_time_s": 6.054602199998044
+  },
+  {
+   "nprobe": 1,
+   "rescore": 4,
+   "recall": 0.49449999999999994,
+   "recall_ci95": [
+    0.4529875,
+    0.5345
+   ],
+   "latency_ms_p50": 0.14030000056663994,
+   "latency_ms_p95": 0.16491000042151427,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 158.26,
+   "build_time_s": 10.032781799996883,
+   "train_time_s": 6.054602199998044
+  },
+  {
+   "nprobe": 2,
+   "rescore": 4,
+   "recall": 0.6585,
+   "recall_ci95": [
+    0.6214875000000001,
+    0.6969999999999998
+   ],
+   "latency_ms_p50": 0.2093499988404801,
+   "latency_ms_p95": 0.26070999883813784,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 267.495,
+   "build_time_s": 10.032781799996883,
+   "train_time_s": 6.054602199998044
+  },
+  {
+   "nprobe": 4,
+   "rescore": 4,
+   "recall": 0.7980000000000002,
+   "recall_ci95": [
+    0.7685,
+    0.8255125000000001
+   ],
+   "latency_ms_p50": 0.3495999990263954,
+   "latency_ms_p95": 0.4828050010473816,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 483.775,
+   "build_time_s": 10.032781799996883,
+   "train_time_s": 6.054602199998044
+  },
+  {
+   "nprobe": 8,
+   "rescore": 4,
+   "recall": 0.8710000000000001,
+   "recall_ci95": [
+    0.8504875000000002,
+    0.8905125
+   ],
+   "latency_ms_p50": 0.6052499993529636,
+   "latency_ms_p95": 2.557890000571205,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 887.81,
+   "build_time_s": 10.032781799996883,
+   "train_time_s": 6.054602199998044
+  },
+  {
+   "nprobe": 16,
+   "rescore": 4,
+   "recall": 0.9130000000000001,
+   "recall_ci95": [
+    0.8960000000000001,
+    0.9285
+   ],
+   "latency_ms_p50": 4.775200000949553,
+   "latency_ms_p95": 12.286215000858643,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 1696.61,
+   "build_time_s": 10.032781799996883,
+   "train_time_s": 6.054602199998044
+  },
+  {
+   "nprobe": 32,
+   "rescore": 4,
+   "recall": 0.9375,
+   "recall_ci95": [
+    0.9259999999999999,
+    0.9480125
+   ],
+   "latency_ms_p50": 9.809249999307212,
+   "latency_ms_p95": 15.282795001621706,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 3294.49,
+   "build_time_s": 10.032781799996883,
+   "train_time_s": 6.054602199998044
+  },
+  {
+   "nprobe": 64,
+   "rescore": 4,
+   "recall": 0.9395000000000002,
+   "recall_ci95": [
+    0.9279875000000002,
+    0.9495000000000001
+   ],
+   "latency_ms_p50": 11.638100002528518,
+   "latency_ms_p95": 21.393199999693024,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 6519.75,
+   "build_time_s": 10.032781799996883,
+   "train_time_s": 6.054602199998044
+  }
+ ],
+ "environment": {
+  "python": "3.13.7",
+  "numpy": "2.5.4",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64"
+ },
+ "created": "2026-11-09T01:39:45+00:00",
+ "wall_time_s": 24.945026900000812
+}

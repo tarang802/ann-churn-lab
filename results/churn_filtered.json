@@ -1,0 +1,205 @@
+{
+ "name": "churn_filtered",
+ "experiment": "churn",
+ "seed": 0,
+ "dataset": {
+  "name": "glove-25-angular",
+  "metric": "cosine",
+  "dim": 25,
+  "n_base": 5000,
+  "n_queries": 200,
+  "n_pool": 5000,
+  "source": "http://ann-benchmarks.com/glove-25-angular.hdf5",
+  "full_train_size": 1183514,
+  "full_test_size": 10000,
+  "subsample_seed": 0
+ },
+ "workload": {
+  "name": "churn_filtered",
+  "experiment": "churn",
+  "seed": 0,
+  "dataset": {
+   "name": "glove-25",
+   "n_base": 5000,
+   "n_queries": 200
+  },
+  "index": {
+   "type": "hnsw",
+   "M": 16,
+   "ef_construction": 100
+  },
+  "k": 10,
+  "mode": "replace",
+  "fractions": [
+   0.0,
+   0.25,
+   0.5,
+   1.0
+  ],
+  "ef_search": [
+   64
+  ],
+  "selectivity": [
+   0.1
+  ],
+  "filter_mode": "traversal",
+  "rebuild": true
+ },
+ "rows": [
+  {
+   "index": "hnsw",
+   "churn_fraction": 0.0,
+   "mode": "replace",
+   "state": "churned",
+   "tombstone_fraction": 0.0,
+   "n_live": 5000,
+   "ef_search": 64,
+   "selectivity": 0.1,
+   "rebuild_time_s": 0.0,
+   "recall": 0.4805,
+   "recall_ci95": [
+    0.4399875,
+    0.521
+   ],
+   "latency_ms_p50": 2.787499999612919,
+   "latency_ms_p95": 4.6976899981018505,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 129.85
+  },
+  {
+   "index": "hnsw",
+   "churn_fraction": 0.25,
+   "mode": "replace",
+   "state": "churned",
+   "tombstone_fraction": 0.2,
+   "n_live": 5000,
+   "ef_search": 64,
+   "selectivity": 0.1,
+   "rebuild_time_s": 0.0,
+   "recall": 0.5345,
+   "recall_ci95": [
+    0.497975,
+    0.5715
+   ],
+   "latency_ms_p50": 8.921399999962887,
+   "latency_ms_p95": 36.27155000067429,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 164.23
+  },
+  {
+   "index": "hnsw",
+   "churn_fraction": 0.25,
+   "mode": "replace",
+   "state": "rebuilt",
+   "tombstone_fraction": 0.0,
+   "n_live": 5000,
+   "ef_search": 64,
+   "selectivity": 0.1,
+   "rebuild_time_s": 84.07813380000152,
+   "recall": 0.5985,
+   "recall_ci95": [
+    0.5524875,
+    0.639
+   ],
+   "latency_ms_p50": 5.896750000829343,
+   "latency_ms_p95": 9.224185000130086,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 147.055
+  },
+  {
+   "index": "hnsw",
+   "churn_fraction": 0.5,
+   "mode": "replace",
+   "state": "churned",
+   "tombstone_fraction": 0.3333333333333333,
+   "n_live": 5000,
+   "ef_search": 64,
+   "selectivity": 0.1,
+   "rebuild_time_s": 0.0,
+   "recall": 0.555,
+   "recall_ci95": [
+    0.5139875,
+    0.5944999999999999
+   ],
+   "latency_ms_p50": 4.669399999329471,
+   "latency_ms_p95": 7.548030001635197,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 191.395
+  },
+  {
+   "index": "hnsw",
+   "churn_fraction": 0.5,
+   "mode": "replace",
+   "state": "rebuilt",
+   "tombstone_fraction": 0.0,
+   "n_live": 5000,
+   "ef_search": 64,
+   "selectivity": 0.1,
+   "rebuild_time_s": 70.49528559999817,
+   "recall": 0.6309999999999999,
+   "recall_ci95": [
+    0.5889875,
+    0.6720125
+   ],
+   "latency_ms_p50": 3.1406999987666495,
+   "latency_ms_p95": 4.65246499989007,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 153.58
+  },
+  {
+   "index": "hnsw",
+   "churn_fraction": 1.0,
+   "mode": "replace",
+   "state": "churned",
+   "tombstone_fraction": 0.5,
+   "n_live": 5000,
+   "ef_search": 64,
+   "selectivity": 0.1,
+   "rebuild_time_s": 0.0,
+   "recall": 0.5690000000000001,
+   "recall_ci95": [
+    0.5305000000000001,
+    0.606
+   ],
+   "latency_ms_p50": 6.224849999853177,
+   "latency_ms_p95": 9.203569998680905,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 244.385
+  },
+  {
+   "index": "hnsw",
+   "churn_fraction": 1.0,
+   "mode": "replace",
+   "state": "rebuilt",
+   "tombstone_fraction": 0.0,
+   "n_live": 5000,
+   "ef_search": 64,
+   "selectivity": 0.1,
+   "rebuild_time_s": 50.932088400000794,
+   "recall": 0.5690000000000001,
+   "recall_ci95": [
+    0.524,
+    0.6130125
+   ],
+   "latency_ms_p50": 3.225300000849529,
+   "latency_ms_p95": 5.134660001567676,
+   "invalid_results": 0,
+   "n_queries": 200,
+   "distances_per_query": 149.515
+  }
+ ],
+ "environment": {
+  "python": "3.13.7",
+  "numpy": "2.5.4",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64"
+ },
+ "created": "2026-11-09T01:53:07+00:00",
+ "wall_time_s": 352.16740039999786
+}

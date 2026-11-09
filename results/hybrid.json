@@ -1,0 +1,89 @@
+{
+ "name": "hybrid",
+ "experiment": "hybrid",
+ "seed": 0,
+ "dataset": {
+  "name": "beir-scifact",
+  "n_docs": 5183,
+  "n_queries": 300,
+  "source": "huggingface.co/datasets/BeIR/scifact (+ scifact-qrels)",
+  "split": "test",
+  "embedding": "LSA (TF-IDF + truncated SVD), 128 dims",
+  "bm25_build_time_s": 1.2027954000004684,
+  "embedding_fit_time_s": 5.4441984000004595
+ },
+ "workload": {
+  "name": "hybrid",
+  "experiment": "hybrid",
+  "seed": 0,
+  "k1": 1.2,
+  "b": 0.75,
+  "embedding_dim": 128,
+  "index": {
+   "type": "hnsw",
+   "M": 16,
+   "ef_construction": 100,
+   "ef_search": 200
+  },
+  "depth": 100,
+  "rrf_k": 60
+ },
+ "rows": [
+  {
+   "retriever": "bm25",
+   "ndcg@10": 0.6616762967340878,
+   "ndcg@10_ci95": [
+    0.6170439510480168,
+    0.7044600680477368
+   ],
+   "recall@100": 0.8858888888888888,
+   "recall@100_ci95": [
+    0.8509944444444445,
+    0.9176833333333334
+   ],
+   "latency_ms_p50": 4.238499999701162,
+   "latency_ms_p95": 5.942270000014105,
+   "n_queries": 300
+  },
+  {
+   "retriever": "vector",
+   "ndcg@10": 0.3591718081909158,
+   "ndcg@10_ci95": [
+    0.3170925021701421,
+    0.40416596310560926
+   ],
+   "recall@100": 0.8023333333333333,
+   "recall@100_ci95": [
+    0.7569916666666667,
+    0.8433333333333334
+   ],
+   "latency_ms_p50": 2.7840999991894932,
+   "latency_ms_p95": 3.9894949994049966,
+   "n_queries": 300
+  },
+  {
+   "retriever": "hybrid",
+   "ndcg@10": 0.49549949203217786,
+   "ndcg@10_ci95": [
+    0.44792759139830685,
+    0.5414403000289278
+   ],
+   "recall@100": 0.9103333333333334,
+   "recall@100_ci95": [
+    0.87765,
+    0.94
+   ],
+   "latency_ms_p50": 7.125599999199039,
+   "latency_ms_p95": 9.417414998461028,
+   "n_queries": 300
+  }
+ ],
+ "environment": {
+  "python": "3.13.7",
+  "numpy": "2.5.4",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64"
+ },
+ "created": "2026-11-09T01:37:17+00:00",
+ "wall_time_s": 44.45583160000024
+}
